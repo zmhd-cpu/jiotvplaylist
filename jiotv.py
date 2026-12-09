@@ -39,12 +39,9 @@ import requests
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
 # ---------------------------------------------------------------------------
-# CONFIG -- everything the upstream setup kept in the environment lives here,
-# in the open, as plain module-level constants.
-# ---------------------------------------------------------------------------
+# -- CONFIG -- # ---------------------------------------------------------------------------
 
-# Base64 deployment key (the upstream "JIOTV_KEY"). Trailing '=' padding is
-# optional; it is restored automatically.
+# Base64 deployment key
 JIOTV_KEY = "N9xUSHvs/GJ8wR8Jewp3shBOqKoSiRlhfnN4WZkYo10="
 
 # (output name, endpoint) pairs, fetch order preserved. Each name becomes
