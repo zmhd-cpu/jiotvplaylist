@@ -1,4 +1,4 @@
-**Disclaimer: I am not responsible for anything. This script does not host, stream, or distribute any content — it only fetches playlists that are already publicly available on the internet. Not affiliated with JioTV, Cricfy, or any broadcaster; all trademarks belong to their respective owners. DMCA or takedown requests: open an issue and it will be handled.**
+**Disclaimer: I am not responsible for anything. This script does not host, stream, or distribute any content — it only fetches playlists that are already publicly available on the internet. Not affiliated with JioTV or any broadcaster; all trademarks belong to their respective owners.**
 
 # JioTV playlist extractor
 
