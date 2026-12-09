@@ -15,10 +15,10 @@ the payload, and writes a plain ``.m3u`` file per endpoint into the output
 directory.
 
 Usage:
-    python jiotv.py                 # all playlists -> ./m3u
+    python jiotv.py                 # all playlists -> ./m3u, direct
     python jiotv.py --dir out       # custom output directory
     python jiotv.py --only jiotvplus
-    python jiotv.py --no-proxy      # direct connection only
+    python jiotv.py --proxy         # fall back to India proxies
 """
 
 from __future__ import annotations
@@ -77,9 +77,9 @@ HEADERS = {
     "Accept-Encoding": "gzip",
 }
 
-# The worker only answers India / residential IPs; egress elsewhere gets
-# redirected to YouTube. Fresh India HTTP proxies are scraped per run so no
-# dead proxy is ever baked in.
+# Optional transport fallback, used only with --proxy. The worker answers
+# India / residential IPs; egress from elsewhere gets redirected to YouTube.
+# Proxies are scraped fresh per run so no dead one is ever baked in.
 PROXY_SOURCES = (
     "https://proxylist.geonode.com/api/proxy-list"
     "?limit=40&page=1&sort_by=latency&sort_type=asc"
@@ -303,8 +303,9 @@ def main() -> int:
                         help="fetch only this playlist (repeatable)")
     parser.add_argument("--dir", default=DEFAULT_OUTPUT_DIR, metavar="PATH",
                         help="directory for the .m3u files")
-    parser.add_argument("--no-proxy", action="store_true",
-                        help="use a direct connection only (India egress)")
+    parser.add_argument("--proxy", action="store_true",
+                        help="also try freshly scraped India HTTP proxies "
+                             "(needed outside India)")
     args = parser.parse_args()
 
     key()  # fail fast on a missing/invalid key
@@ -319,9 +320,7 @@ def main() -> int:
     output_dir = Path(args.dir)
     output_dir.mkdir(parents=True, exist_ok=True)
 
-    if args.no_proxy:
-        working: list[dict | None] = [None]
-    else:
+    if args.proxy:
         candidates = proxy_candidates()
         print(f"Screening {len(candidates)} transport(s) ...")
         working = screen_proxies(entries[0][1], candidates)
@@ -329,6 +328,8 @@ def main() -> int:
             print("no working transport (direct or India proxy) found",
                   file=sys.stderr)
             return 1
+    else:
+        working: list[dict | None] = [None]
     print("Working transport(s): "
           + ", ".join(px["https"] if px else "direct" for px in working))
 

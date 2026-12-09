@@ -55,17 +55,16 @@ pip install -r requirements.txt
 ## Run
 
 ```bash
-python jiotv.py                    # every playlist -> ./m3u/
+python jiotv.py                    # every playlist -> ./m3u/, direct
 python jiotv.py --dir out          # custom output directory
 python jiotv.py --only jiotvplus   # just one (repeatable)
-python jiotv.py --no-proxy         # direct connection only
+python jiotv.py --proxy            # fall back to India proxies
 ```
 
 Sample output:
 
 ```
-Screening 41 transport(s) ...
-Working transport(s): direct, http://203.0.113.7:8080
+Working transport(s): direct
 Fetching jiotvplus
   x-test: CFP1.pK3f... (generated locally)
   route: direct
@@ -75,12 +74,13 @@ Fetching jiotvplus
 
 ## Transport note
 
-The worker only answers requests from India / residential IPs; egress from
-elsewhere gets redirected to YouTube. The tool therefore tries a direct
-connection first and falls back to freshly scraped India HTTP proxies, which
-are screened against the first endpoint before being used. `--no-proxy`
-skips that and goes direct only, which is what you want when running from an
-India-based host.
+Direct is the default and the only transport used unless you ask otherwise —
+that is what you want from an India-based host.
+
+The worker answers India / residential IPs; egress from elsewhere gets
+redirected to YouTube. `--proxy` adds freshly scraped India HTTP proxies as
+extra candidates, screened against the first endpoint with a valid `x-test`
+before they are trusted, and retried in order after direct fails.
 
 ## Output
 
