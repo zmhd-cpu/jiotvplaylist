@@ -1,3 +1,5 @@
+**Disclaimer: I am not responsible for anything. This script does not host, stream, or distribute any content — it only fetches playlists that are already publicly available on the internet. Not affiliated with JioTV, Cricfy, or any broadcaster; all trademarks belong to their respective owners. DMCA or takedown requests: open an issue and it will be handled.**
+
 # JioTV playlist extractor
 
 A plain command-line tool that fetches JioTV playlists from the cloudflare workers,
