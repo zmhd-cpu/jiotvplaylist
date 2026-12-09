@@ -8,7 +8,9 @@ player.
 The cloudflare worker urls and their decryption logic is extracted from the cricfy app.
 
 
+```python
 DEFAULT_OUTPUT_DIR = "m3u"
+```
 
 ## Install
 
