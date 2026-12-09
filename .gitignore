@@ -1,0 +1,9 @@
+# Generated playlists
+m3u/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
