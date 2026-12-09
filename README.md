@@ -1,12 +1,12 @@
 # JioTV playlist extractor
 
-A plain command-line tool that fetches JioTV playlists from the Cricfy worker,
+A plain command-line tool that fetches JioTV playlists from the cloudflare workers,
 decrypts them, and writes `.m3u` files you can feed to any IPTV
 player.
+The cloudflare worker urls and their decryption logic is extracted from the cricfy app.
 
 
 DEFAULT_OUTPUT_DIR = "m3u"
-```
 
 ## Install
 
