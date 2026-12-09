@@ -30,12 +30,15 @@ If the worker ever answers with plaintext instead, that is accepted as-is.
 Everything lives in the `CONFIG` block at the top of `jiotv.py`:
 
 ```python
-JIOTV_KEY = ""
+JIOTV_KEY = "N9xUSHvs/GJ8wR8Jewp3shBOqKoSiRlhfnN4WZkYo10="
 
 PLAYLISTS: list[tuple[str, str]] = [
-    ("jiotvplus",  ""),
-    ("jiotvplus2", ""),
-    ("jiotvplus3", ""),
+    ("jiotvplus",
+     "https://jiotvplus.iron-shield.workers.dev/?token=42e4f5-2d963b-3c37d8-7f3f52"),
+    ("jiotvplus2",
+     "https://jiotvplus.byte-vault.workers.dev/?token=42e4f5-2d863b-3c38d8-7f3f51"),
+    ("jiotvplus3",
+     "https://jiotv.edge-nexus.workers.dev/?token=42e4f5-2d863b-3c37d8-8f3f51"),
 ]
 
 DEFAULT_OUTPUT_DIR = "m3u"
