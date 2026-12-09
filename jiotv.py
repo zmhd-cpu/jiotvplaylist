@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """JioTV playlist extractor.
 
 The upstream worker serves each playlist sealed as a ``CFP1.`` envelope:
@@ -38,8 +37,11 @@ from pathlib import Path
 import requests
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
-# ---------------------------------------------------------------------------
-# -- CONFIG -- # ---------------------------------------------------------------------------
+#
+---------------------------------------------------------------------------
+# -- CONFIG -- 
+#
+---------------------------------------------------------------------------
 
 # Base64 deployment key
 JIOTV_KEY = "N9xUSHvs/GJ8wR8Jewp3shBOqKoSiRlhfnN4WZkYo10="
